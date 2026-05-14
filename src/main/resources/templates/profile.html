@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Your profile — Bella Dolce</title>
+    <style>
+        :root {
+            --bg-top: #fff9fb;
+            --bg-mid: #fff3e8;
+            --card: #ffffff;
+            --accent: #ff6b9d;
+            --accent-2: #7c5cff;
+            --text: #2b2140;
+            --muted: #6b5f7a;
+            --danger: #e03d6a;
+            --shadow: rgba(124, 92, 255, 0.12);
+            --border: rgba(255, 107, 157, 0.22);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background:
+                radial-gradient(1000px 480px at 0% 0%, #ffe8f8 0%, transparent 55%),
+                radial-gradient(900px 400px at 100% 10%, #e8f4ff 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, #fffdf8 100%);
+            color: var(--text);
+            min-height: 100vh;
+        }
+        header {
+            padding: 2rem 1.25rem 1rem;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 0.35rem;
+            font-family: Georgia, serif;
+            font-size: clamp(1.5rem, 3vw, 1.85rem);
+            background: linear-gradient(110deg, var(--accent), var(--accent-2));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+        .back {
+            display: inline-block;
+            margin-top: 0.65rem;
+            font-weight: 600;
+            color: var(--accent-2);
+            text-decoration: none;
+        }
+        .back:hover { text-decoration: underline; }
+        main {
+            max-width: 720px;
+            margin: 0 auto 3rem;
+            padding: 0 1.25rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+        .panel {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 1.5rem 1.35rem;
+            border: 1px solid rgba(124, 92, 255, 0.15);
+            box-shadow: 0 16px 48px var(--shadow);
+        }
+        .panel h2 {
+            margin: 0 0 1rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .flash {
+            padding: 0.85rem 1rem;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+        .flash.ok {
+            background: linear-gradient(90deg, #fff0f6, #f3e8ff);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .flash.err {
+            background: #fff0f4;
+            border: 1px solid #ffb8d0;
+            color: var(--danger);
+        }
+        dl.info {
+            margin: 0;
+            display: grid;
+            grid-template-columns: 7rem 1fr;
+            gap: 0.5rem 1rem;
+            font-size: 0.95rem;
+        }
+        dl.info dt { color: var(--muted); font-weight: 600; }
+        dl.info dd { margin: 0; }
+        form.edit label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.82rem;
+            margin-bottom: 0.3rem;
+        }
+        form.edit input {
+            width: 100%;
+            max-width: 28rem;
+            padding: 0.5rem 0.6rem;
+            border-radius: 10px;
+            border: 2px solid #f0e6ff;
+            margin-bottom: 0.85rem;
+            font-size: 0.95rem;
+        }
+        form.edit button {
+            margin-top: 0.25rem;
+            padding: 0.55rem 1.35rem;
+            border: none;
+            border-radius: 999px;
+            font-weight: 700;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            background: linear-gradient(110deg, var(--accent-2), #9b7dff);
+            box-shadow: 0 8px 22px rgba(124, 92, 255, 0.3);
+        }
+        .order-card {
+            border: 1px solid #f0e8ff;
+            border-radius: 14px;
+            padding: 1rem 1rem 0.75rem;
+            margin-bottom: 0.75rem;
+            background: #fffdfb;
+        }
+        .order-card:last-child { margin-bottom: 0; }
+        .order-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.25rem;
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 0.65rem;
+        }
+        .order-meta strong { color: var(--text); }
+        table.lines {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+        table.lines th, table.lines td {
+            text-align: left;
+            padding: 0.4rem 0.25rem;
+            border-bottom: 1px solid #f5f0ff;
+        }
+        table.lines th {
+            color: var(--muted);
+            font-weight: 600;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .empty-orders { color: var(--muted); font-size: 0.92rem; line-height: 1.5; margin: 0; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>Your profile</h1>
+    <p class="sub" th:text="${user.fullName}">Name</p>
+    <a class="back" th:href="@{/}">← Back to shop</a>
+</header>
+
+<main>
+    <p class="flash ok" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="flash err" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <section class="panel">
+        <h2>Account details</h2>
+        <dl class="info">
+            <dt>Full name</dt>
+            <dd th:text="${user.fullName}">—</dd>
+            <dt>Email</dt>
+            <dd th:text="${user.email}">—</dd>
+            <dt>Phone</dt>
+            <dd th:text="${#strings.isEmpty(user.phone)} ? '—' : user.phone">—</dd>
+        </dl>
+    </section>
+
+    <section class="panel">
+        <h2>Edit profile</h2>
+        <form class="edit" th:action="@{/profile}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <label for="fullName">Full name</label>
+            <input id="fullName" type="text" name="fullName" required="required" th:value="${user.fullName}"/>
+            <label for="phone">Phone <span style="font-weight:400;color:var(--muted)">(optional)</span></label>
+            <input id="phone" type="tel" name="phone" th:value="${user.phone}"/>
+            <button type="submit">Save changes</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Order history</h2>
+        <p class="empty-orders" th:if="${#lists.isEmpty(orders)}">You have not placed any orders yet.</p>
+        <div th:each="o : ${orders}" class="order-card">
+            <div class="order-meta">
+                <span><strong th:text="${#temporals.format(o.placedAt.atZone(T(java.time.ZoneId).systemDefault()), 'MMM d, yyyy · HH:mm')}">Date</strong></span>
+                <span>Total <strong th:text="${#numbers.formatDecimal(o.totalUsd, 1, 2)} + ' USD'">0</strong></span>
+                <span>Payment <strong th:text="${o.paymentMethod}">—</strong></span>
+            </div>
+            <table class="lines">
+                <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Qty</th>
+                    <th style="text-align:right">Line</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="line : ${o.lines}">
+                    <td th:text="${line.productName}">—</td>
+                    <td th:text="${line.quantity}">1</td>
+                    <td style="text-align:right"
+                        th:text="${#numbers.formatDecimal(line.quantity * line.unitPriceUsd, 1, 2)} + ' USD'">0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+</body>
+</html>

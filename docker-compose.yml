@@ -1,0 +1,21 @@
+# MySQL only — mapped to host port 3307 so a local MySQL on 3306 does not clash.
+# From project root: docker compose up -d
+# Then: ./mvnw spring-boot:run  →  http://localhost:8080
+services:
+  mysql:
+    image: mysql:8
+    container_name: store-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: devpass
+      MYSQL_DATABASE: store
+    ports:
+      - "3307:3306"
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - store-mysql-data:/var/lib/mysql
+
+volumes:
+  store-mysql-data:

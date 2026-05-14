@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dessert-store
+  labels:
+    app: dessert-store
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: dessert-store
+  template:
+    metadata:
+      labels:
+        app: dessert-store
+    spec:
+      containers:
+        - name: store
+          image: dessert-store:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            # Optional: mount real credentials via Secret instead of plain env in production.
+            # - name: STORE_PAYPAL_CLIENT_ID
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: dessert-store-secrets
+            #       key: paypal-client-id
+            # - name: STORE_STRIPE_SECRET_KEY
+            #   valueFrom:
+            #     secretKeyRef:
+            #       name: dessert-store-secrets
+            #       key: stripe-secret-key
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: 8080
+            initialDelaySeconds: 25
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10

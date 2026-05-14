@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: dessert-store
+  labels:
+    app: dessert-store
+spec:
+  type: ClusterIP
+  selector:
+    app: dessert-store
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

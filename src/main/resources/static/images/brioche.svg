@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-label="Brioche loaf illustration">
+  <defs>
+    <linearGradient id="bSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#fff3d4"/>
+    </linearGradient>
+    <linearGradient id="bCrust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd89c"/>
+      <stop offset="50%" stop-color="#f5b86e"/>
+      <stop offset="100%" stop-color="#e89a4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bSky)"/>
+  <ellipse cx="160" cy="200" rx="118" ry="16" fill="#ffe0a8" opacity="0.5"/>
+  <g transform="translate(70 72)">
+    <ellipse cx="90" cy="100" rx="88" ry="48" fill="url(#bCrust)" stroke="#d97b28" stroke-width="2"/>
+    <ellipse cx="90" cy="88" rx="72" ry="36" fill="#ffcc7a" stroke="#e88930" stroke-width="1.5"/>
+    <ellipse cx="90" cy="78" rx="22" ry="14" fill="#ffe8c4" stroke="#f0a84c" stroke-width="2"/>
+    <path d="M32 96c16-10 40-14 58-10M148 96c-16-10-40-14-58-10" stroke="#d97b28" stroke-width="1.2" fill="none" opacity="0.45"/>
+  </g>
+  <text x="160" y="228" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c45d18">Brioche</text>
+</svg>
